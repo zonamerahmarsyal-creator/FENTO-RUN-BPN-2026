@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FENTO RUN BPN 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f2027;
+    color:white;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+    url('banner.jpg') center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    backdrop-filter: blur(10px);
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+    animation:fadeUp 1s ease;
+}
+
+.hero h1{
+    font-size:40px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:18px;
+    opacity:0.9;
+}
+
+/* COUNTDOWN */
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin:25px 0;
+}
+
+.time-box{
+    background:rgba(255,255,255,0.1);
+    padding:15px;
+    border-radius:12px;
+    min-width:70px;
+}
+
+.time-box h2{
+    font-size:28px;
+}
+
+.time-box span{
+    font-size:12px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#00c9a7;
+    border-radius:30px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#00a98b;
+    transform:scale(1.05);
+}
+
+/* KUOTA */
+.quota{
+    margin-top:20px;
+}
+
+.bar{
+    width:100%;
+    height:12px;
+    background:#333;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.bar-fill{
+    height:100%;
+    width:85%;
+    background:linear-gradient(90deg,#00ffcc,#00c9a7);
+    animation:loading 3s infinite alternate;
+}
+
+.quota p{
+    font-size:14px;
+    margin-top:5px;
+    color:#ffcc00;
+    animation:blink 1s infinite;
+}
+
+/* SECTION INFO */
+.section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:15px;
+    width:220px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes loading{
+    from{width:70%}
+    to{width:95%}
+}
+
+@keyframes blink{
+    50%{opacity:0.3}
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .hero h1{font-size:26px}
+    .time-box h2{font-size:20px}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+
+        <h1>FENTO RUN BPN 2026</h1>
+        <p>26 Juli 2026 • Pantai Kilang Mandiri</p>
+
+        <!-- COUNTDOWN -->
+        <div class="countdown">
+            <div class="time-box"><h2 id="days">00</h2><span>Hari</span></div>
+            <div class="time-box"><h2 id="hours">00</h2><span>Jam</span></div>
+            <div class="time-box"><h2 id="minutes">00</h2><span>Menit</span></div>
+            <div class="time-box"><h2 id="seconds">00</h2><span>Detik</span></div>
+        </div>
+
+        <a href="#" class="btn">DAFTAR SEKARANG</a>
+
+        <!-- KUOTA -->
+        <div class="quota">
+            <div class="bar">
+                <div class="bar-fill"></div>
+            </div>
+            <p>⚠️ Kuota Hampir Habis!</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- INFO -->
+<section class="section">
+    <h2>Kategori Lomba</h2>
+
+    <div class="cards">
+        <div class="card">5K Pelajar<br>Rp175.000</div>
+        <div class="card">5K Umum<br>Rp200.000</div>
+        <div class="card">10K<br>Rp275.000</div>
+        <div class="card">21K<br>Rp350.000</div>
+    </div>
+</section>
+
+<script>
+// COUNTDOWN
+const targetDate = new Date("July 26, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const gap = targetDate - now;
+
+    const d = Math.floor(gap / (1000*60*60*24));
+    const h = Math.floor((gap % (1000*60*60*24)) / (1000*60*60));
+    const m = Math.floor((gap % (1000*60*60)) / (1000*60));
+    const s = Math.floor((gap % (1000*60)) / 1000);
+
+    document.getElementById("days").innerText = d;
+    document.getElementById("hours").innerText = h;
+    document.getElementById("minutes").innerText = m;
+    document.getElementById("seconds").innerText = s;
+},1000);
+</script>
+
+</body>
+</html>
