@@ -20,7 +20,6 @@ body{
     color:white;
 }
 
-/* HERO */
 .hero{
     height:100vh;
     background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
@@ -48,10 +47,8 @@ body{
 
 .hero p{
     font-size:18px;
-    opacity:0.9;
 }
 
-/* COUNTDOWN */
 .countdown{
     display:flex;
     justify-content:center;
@@ -70,28 +67,21 @@ body{
     font-size:28px;
 }
 
-.time-box span{
-    font-size:12px;
-}
-
-/* BUTTON */
 .btn{
     display:inline-block;
     padding:14px 30px;
     background:#00c9a7;
     border-radius:30px;
-    text-decoration:none;
     color:white;
     font-weight:600;
-    transition:0.3s;
+    cursor:pointer;
+    border:none;
 }
 
 .btn:hover{
     background:#00a98b;
-    transform:scale(1.05);
 }
 
-/* KUOTA */
 .quota{
     margin-top:20px;
 }
@@ -118,7 +108,6 @@ body{
     animation:blink 1s infinite;
 }
 
-/* SECTION INFO */
 .section{
     padding:60px 20px;
     text-align:center;
@@ -137,14 +126,8 @@ body{
     padding:20px;
     border-radius:15px;
     width:220px;
-    transition:0.3s;
 }
 
-.card:hover{
-    transform:translateY(-10px);
-}
-
-/* ANIMATION */
 @keyframes fadeUp{
     from{opacity:0;transform:translateY(30px)}
     to{opacity:1;transform:translateY(0)}
@@ -159,7 +142,6 @@ body{
     50%{opacity:0.3}
 }
 
-/* RESPONSIVE */
 @media(max-width:600px){
     .hero h1{font-size:26px}
     .time-box h2{font-size:20px}
@@ -170,14 +152,12 @@ body{
 
 <body>
 
-<!-- HERO -->
 <section class="hero">
     <div class="hero-content">
 
         <h1>FENTO RUN BPN 2026</h1>
         <p>26 Juli 2026 • Pantai Kilang Mandiri</p>
 
-        <!-- COUNTDOWN -->
         <div class="countdown">
             <div class="time-box"><h2 id="days">00</h2><span>Hari</span></div>
             <div class="time-box"><h2 id="hours">00</h2><span>Jam</span></div>
@@ -185,9 +165,9 @@ body{
             <div class="time-box"><h2 id="seconds">00</h2><span>Detik</span></div>
         </div>
 
-        <a href="#" class="btn">DAFTAR SEKARANG</a>
+        <!-- BUTTON REDIRECT -->
+        <button class="btn" onclick="redirectForm()">DAFTAR SEKARANG</button>
 
-        <!-- KUOTA -->
         <div class="quota">
             <div class="bar">
                 <div class="bar-fill"></div>
@@ -198,7 +178,6 @@ body{
     </div>
 </section>
 
-<!-- INFO -->
 <section class="section">
     <h2>Kategori Lomba</h2>
 
@@ -211,7 +190,7 @@ body{
 </section>
 
 <script>
-// COUNTDOWN
+// COUNTDOWN EVENT
 const targetDate = new Date("July 26, 2026 00:00:00").getTime();
 
 setInterval(() => {
@@ -228,6 +207,19 @@ setInterval(() => {
     document.getElementById("minutes").innerText = m;
     document.getElementById("seconds").innerText = s;
 },1000);
+
+// REDIRECT FORM (FIXED)
+function redirectForm(){
+    const btn = document.querySelector(".btn");
+    btn.innerText = "Mengalihkan...";
+    btn.disabled = true;
+
+    setTimeout(()=>{
+        window.open("https://zonamerahmarsyal-creator.github.io/FROM-PENDAFTARAN-FENTARUN-/","_blank");
+        btn.innerText = "DAFTAR SEKARANG";
+        btn.disabled = false;
+    },1000);
+}
 </script>
 
 </body>
